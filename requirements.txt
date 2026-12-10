@@ -3,3 +3,4 @@ mysql
 pymysql
 sqlalchemy
 uvicorn
+psycopg2-binary
