@@ -57,7 +57,7 @@ def update_book(isbn, update_book:BooksUpdate):
     service = BooksService()
     try:
         updateBook = service.update_book(isbn, update_book)
-        print(updateBook)
+        
         return {
             "message": updateBook.get("message"),
             "data": updateBook.get("data"),
