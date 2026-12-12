@@ -5,7 +5,19 @@ from schema import BooksCreate, BooksResponse,BooksListResponse, BooksUpdate,Boo
 
 router = APIRouter(prefix = "/Library", tags=["Library"])
 
-@router.post("/books", response_model=BooksResponse,  status_code=status.HTTP_201_CREATED)
+@router.get("/book-list", response_model=BooksListResponse, status_code=status.HTTP_200_OK)
+def get_all_book():
+    service = BooksService()
+    try:
+        allBooks = service.all_books()
+        return {
+        "data": allBooks,
+        "total": len(allBooks)
+        }
+    except:
+        raise ValueError("Data not found")
+    
+@router.post("/book-create", response_model=BooksResponse,  status_code=status.HTTP_201_CREATED)
 def add_book(book_create:BooksCreate):
     service = BooksService()
     try:
@@ -24,17 +36,7 @@ def add_book(book_create:BooksCreate):
             detail="Internal Servre Error"
         )
 
-@router.get("/book-list", response_model=BooksListResponse, status_code=status.HTTP_200_OK)
-def get_all_book():
-    service = BooksService()
-    try:
-        allBooks = service.all_books()
-        return {
-        "data": allBooks,
-        "total": len(allBooks)
-        }
-    except:
-        raise ValueError("Data not found")
+
 
 @router.delete("/book-delete/{isbn}", response_model=BooksDeleteResponse, status_code=status.HTTP_200_OK)
 def delete_book(isbn):
