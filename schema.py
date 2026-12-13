@@ -5,7 +5,9 @@ class BooksCreate(BaseModel):
     name:str
     isbn: str
     category: str
+    author: str
     quantity: int
+    price: float
 
 class BooksResponse(BooksCreate):
     id: int
@@ -20,7 +22,9 @@ class BooksListResponse(BaseModel):
 class BooksUpdate(BaseModel):
     name : Optional[str] = None
     category : Optional[str] = None
+    author: Optional[str] = None
     quantity : Optional[int] = None
+    price : Optional[float] = None
 
 class BooksUpdateResponse(BaseModel):
     message: str
